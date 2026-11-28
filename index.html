@@ -1,30 +1,56 @@
 <!DOCTYPE html>
-<html>
+<html lang="te">
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jhansi AI</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jhansi Voice AI</title>
 <style>
-body{margin:0;font-family:sans-serif;background:#fff0f5;text-align:center;padding:20px}
-.card{background:white;padding:25px;border-radius:20px;box-shadow:0 5px 20px #ffc0cb;max-width:400px;margin:auto}
-h1{color:#ff4d6d}
-button{background:#ff4d6d;color:white;border:0;padding:12px 20px;border-radius:20px;font-size:16px}
-#msg{margin-top:20px;font-size:18px;color:#333;min-height:50px}
+body{font-family:Arial;text-align:center;background:#fff0f5;padding:20px}
+h1{color:#ff1493}
+#mic{font-size:80px;border:none;background:white;border-radius:50%;width:150px;height:150px;box-shadow:0 5px 15px #ccc;cursor:pointer}
+#text{font-size:22px;margin:20px;background:white;padding:15px;border-radius:15px;min-height:60px}
+button{padding:10px 20px;background:#ff1493;color:white;border:none;border-radius:20px;font-size:18px}
 </style>
 </head>
 <body>
-<div class="card">
-<h1>Hi Jhansi! 💖</h1>
-<p>Nee kosam oka chinna surprise!</p>
-<button onclick="show()">Nokku!</button>
-<p id="msg"></p>
-</div>
+<h1>🎤 Jhansi Voice AI</h1>
+<p>Nenu nee friend ni! Mic nokki matladu!</p>
+<button id="mic">🎤</button>
+<div id="text">Mic nokki "Hello" ani cheppu...</div>
+<br>
+<button onclick="speak('Hi Jhansi! Nuvvu chala talented! Keep smiling always!')">🔊 Test Voice</button>
+
 <script>
-let lines=["Nuvvu chala talented!","Nee smile chala baguntundi!","Nuvvu great chesthav!","Keep smiling always!"];
-let i=0;
-function show(){
-document.getElementById('msg').innerText=lines[i];
-i=(i+1)%lines.length;
+const textBox = document.getElementById('text');
+function speak(msg){
+  textBox.innerText = "AI: " + msg;
+  const u = new SpeechSynthesisUtterance(msg);
+  u.lang = 'en-IN';
+  speechSynthesis.speak(u);
 }
+document.getElementById('mic').onclick = () => {
+  const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!Rec){ alert('Chrome lo open cheyyi'); return; }
+  const rec = new Rec();
+  rec.lang = 'en-IN';
+  rec.start();
+  textBox.innerText = "Vinuthunnanu... Cheppu!";
+  rec.onresult = (e) => {
+    const said = e.results[0][0].transcript.toLowerCase();
+    textBox.innerText = "Nuvvu: " + said;
+    if(said.includes('hello') || said.includes('hi')){
+      speak('Hi Jhansi! Nee smile chala baguntundi!');
+    } else if(said.includes('how are you')){
+      speak('Nenu super! Nuvvu ela unnavu?');
+    } else if(said.includes('talent') || said.includes('great')){
+      speak('Nuvvu great chesthav! Nuvvu chala talented!');
+    } else if(said.includes('bye')){
+      speak('Bye Jhansi! Keep smiling always!');
+    } else {
+      speak('Super! Nuvvu cheppindhi naaku ardham ayyindhi. Nuvvu chala talented!');
+    }
+  };
+};
 </script>
 </body>
 </html>
