@@ -1,51 +1,30 @@
 <!DOCTYPE html>
-<html lang="te">
+<html>
 <head>
-<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jhansi Friend</title>
+<title>Jhansi AI</title>
 <style>
-body{font-family:sans-serif;text-align:center;padding:20px;background:#fff0f5}
-button{font-size:22px;padding:15px 30px;border-radius:30px;border:none;background:#ff4d88;color:white}
-#text{font-size:22px;margin:20px}
+body{margin:0;font-family:sans-serif;background:#fff0f5;text-align:center;padding:20px}
+.card{background:white;padding:25px;border-radius:20px;box-shadow:0 5px 20px #ffc0cb;max-width:400px;margin:auto}
+h1{color:#ff4d6d}
+button{background:#ff4d6d;color:white;border:0;padding:12px 20px;border-radius:20px;font-size:16px}
+#msg{margin-top:20px;font-size:18px;color:#333;min-height:50px}
 </style>
 </head>
 <body>
+<div class="card">
 <h1>Hi Jhansi! 💖</h1>
-<p id="text">Matladu noku, natho matladu!</p>
-<button onclick="start()">🎤 Matladu</button>
+<p>Nee kosam oka chinna surprise!</p>
+<button onclick="show()">Nokku!</button>
+<p id="msg"></p>
+</div>
 <script>
-function speak(t){
-  document.getElementById('text').innerText = "Nenu: " + t;
-  let u = new SpeechSynthesisUtterance(t);
-  u.lang = 'te-IN';
-  u.rate = 0.6;
-  speechSynthesis.speak(u);
-}
-function start(){
-  let r = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
-  r.lang = 'te-IN';
-  r.onresult = function(e){
-    let said = e.results[0][0].transcript.toLowerCase();
-    document.getElementById('text').innerText = "Nuvvu annadhi: " + said;
-    setTimeout(()=>{
-      if(said.includes('pata')){
-        speak("Sare Jhansi, niku oka manchi pata padutha, la la la la, nuvvu naa best friend!");
-      } else if(said.includes('joke')){
-        speak("Oka roju oka chiluka, phone chusi, nene Jhansi kante baga matladutha annindhi anta!");
-      } else if(said.includes('peru')){
-        speak("Naa peru Chitti! Nee peru Jhansi! Nuvvu naa best friend!");
-      } else if(said.includes('ela unnav')){
-        speak("Nenu super ga unnanu Jhansi! Nuvvu ela unnavu?");
-      } else if(said.includes('hello')){
-        speak("Hello Jhansi! Nuvvu ela unnavu? Ninnu chusi chala happy ga undhi!");
-      } else {
-        speak("Nenu vinnanu Jhansi! Nuvvu " + said + " annavu kadha! Chala bagundi!");
-      }
-    }, 500);
-  };
-  r.start();
+let lines=["Nuvvu chala talented!","Nee smile chala baguntundi!","Nuvvu great chesthav!","Keep smiling always!"];
+let i=0;
+function show(){
+document.getElementById('msg').innerText=lines[i];
+i=(i+1)%lines.length;
 }
 </script>
 </body>
-</html
+</html>
