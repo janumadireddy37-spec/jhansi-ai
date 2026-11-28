@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jhansi Friend</title>
+<style>
+body{font-family:sans-serif;text-align:center;padding:20px;background:#fff0f5}
+button{font-size:22px;padding:15px 30px;border-radius:30px;border:none;background:#ff4d88;color:white}
+#text{font-size:22px;margin:20px}
+</style>
+</head>
+<body>
+<h1>Hi Jhansi! 💖</h1>
+<p id="text">Matladu noku, natho matladu!</p>
+<button onclick="start()">🎤 Matladu</button>
+<script>
+function speak(t){
+  document.getElementById('text').innerText = "Nenu: " + t;
+  let u = new SpeechSynthesisUtterance(t);
+  u.lang = 'te-IN';
+  u.rate = 0.6;
+  speechSynthesis.speak(u);
+}
+function start(){
+  let r = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+  r.lang = 'te-IN';
+  r.onresult = function(e){
+    let said = e.results[0][0].transcript.toLowerCase();
+    document.getElementById('text').innerText = "Nuvvu annadhi: " + said;
+    setTimeout(()=>{
+      if(said.includes('pata')){
+        speak("Sare Jhansi, niku oka manchi pata padutha, la la la la, nuvvu naa best friend!");
+      } else if(said.includes('joke')){
+        speak("Oka roju oka chiluka, phone chusi, nene Jhansi kante baga matladutha annindhi anta!");
+      } else if(said.includes('peru')){
+        speak("Naa peru Chitti! Nee peru Jhansi! Nuvvu naa best friend!");
+      } else if(said.includes('ela unnav')){
+        speak("Nenu super ga unnanu Jhansi! Nuvvu ela unnavu?");
+      } else if(said.includes('hello')){
+        speak("Hello Jhansi! Nuvvu ela unnavu? Ninnu chusi chala happy ga undhi!");
+      } else {
+        speak("Nenu vinnanu Jhansi! Nuvvu " + said + " annavu kadha! Chala bagundi!");
+      }
+    }, 500);
+  };
+  r.start();
+}
+</script>
+</body>
+</html
